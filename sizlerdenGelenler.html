@@ -7,6 +7,7 @@
         <title>Sizlerden Gelenler</title>
         <link rel="stylesheet" href="css/genel.css">
         <link rel="stylesheet" href="css/sizlerden-gelenler.css">
+        <script src="js/genel.js" defer></script>
     </head>
     <body>
         <header>
@@ -57,7 +58,7 @@
                 <form id="saatlikPlanFormu">
                     <p>
                         <label for="planBasligi">Planın Adı:</label><br>
-                        <input type="text" id="planBasligi" name="planBasligi" placeholder="Örn: Günübirlik Ankara" required>
+                        <input type="text" id="planBasligi" name="planBasligi" placeholder="Örn: Günübirlik Ankara">
                     </p>
                     <p>
                         <label for="sehir">Planını oluşturduğunuz şehir</label><br>
@@ -150,22 +151,21 @@
                         <hr>
                         <p class="durak">
                             <label for="saat1">1. Durak Saati:</label><br>
-                            <input type="time" id="saat1" name="saat1" required>
+                            <input type="time" id="saat1" name="saat1">
                             <br><br>
                             <label for="etkinlik1">Etkinlik:</label><br>
-                            <input type="text" id="etkinlik1" name="etkinlik1" placeholder="Örn: Anıtkabir Ziyareti" required>
+                            <input type="text" id="etkinlik1" name="etkinlik1" placeholder="Örn: Anıtkabir Ziyareti">
                             <br><br>
-                            <label for="etkinlik">Etkinliğin kategorisi</label><br>
-                            <select id="etkinlik" name="etkinlik">
+                            <label for="etkinlikKategori1">Etkinliğin kategorisi</label><br>
+                            <select id="etkinlikKategori1" name="etkinlikKategori1">
                                 <option value="dogalGuzellikler">Doğal Güzellikler</option>
-                                <option value="yapayGuzellikler">Tarihi Yerler (Yapay Güzellikler)</option>
+                                <option value="tarihiYerler">Tarihi Yerler (Yapay Güzellikler)</option>
                                 <option value="yemek">Yeme-İçme</option>
                                 <option value="eglence">Eğlence ve Gece Hayatı</option>
-                            </select>                        
+                            </select>
                         </p>
                     </div>
                 
-                    <!-- Durak Ekle / Çıkar Butonları -->
                     <p>
                         <button type="button" id="btnDurakEkle">Yeni Durak Ekle</button>
                         <button type="button" id="btnDurakCikar">Son Durağı Çıkar</button>
@@ -176,6 +176,8 @@
                         <textarea id="aciklama" name="aciklama" rows="4" placeholder="Planınız hakkında açıklama yazabilirsiniz."></textarea>
                     </p>
 
+                    <p id="hataMesajiOrtada"></p>
+                    <p id="onayMesajiOrtada"></p>
                     <button type="submit" class="ortala">Planımı Paylaş</button>
                 </form>
             </section>
