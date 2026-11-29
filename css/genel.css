@@ -11,7 +11,8 @@
     --vurgu-yazi: rgb(33,33,41);
     --link: #2685b9;
     --link-vurgu: #575a5d;
-    --dikkat: #ff0000;
+    --dikkat: #c20101;
+    --dikkat-hover: #ff0000;
     --kart-background: #c8c6c67d;
     --kart-vurgu-background: #c8c6c6;
     --onay: #088a08;
@@ -134,10 +135,14 @@ main {
     padding: 0 20px;
 }
 
-.dikkat:hover{
-    color: var(--arkaplan);
+.dikkat {
     background-color: var(--dikkat);
-    border: 1px solid var(--dikkat);
+    color: var(--arkaplan);
+}
+
+.dikkat:hover{
+    color: var(--link-vurgu);
+    background-color: var(--dikkat-hover);
 }
 
 button{
@@ -272,6 +277,24 @@ footer{
     color: var(--onay);
 }
 
+.rota-karti{
+   border: 1px solid var(--arkaplan);
+   border-radius: 10px;
+   padding: 20px;
+   margin-top: 15px;
+}
+
+.rota-karti th, .rota-karti td {
+   border: 1px solid #aaa;
+   padding: 12px;
+   text-align: center;
+}
+
+.rota-karti th {
+   background-color: var(--link-vurgu);
+   color: var(--arkaplan);
+}
+
 @media (max-width: 1046px) and (min-width: 710px) {
     header {
         padding: 20px 15px;
@@ -401,6 +424,10 @@ footer{
         display: block; 
         padding: 40px 15px; 
     }
+
+    #duraklarKapsayici {
+      grid-template-columns: 1fr;
+   }
 }
 
 @media (max-width: 360px) {

@@ -32,6 +32,8 @@ section {
 details {
     border: 1px solid #01060c;
     border-radius: 12px;
+    padding: 10px 10px;
+    margin-bottom: 15px;
 }
 
 summary:hover {

@@ -56,10 +56,9 @@
                 <p>
                     <img src="img/pp.svg" alt="Profil Resmi" height="100">
                 </p>
-                <p id="profil-isim-soyisim">Ramazan Uğur AKGÜN</p>
-                <p id="profil-kullanici-adi">@rugurakgun</p>
-                <p id="profil-dogum-tarihi">Doğum tarihi:01/11/2005</p>
-                <p id="profil-cinsiyet">Cinsiyet: Erkek</p>
+                <p id="profil-isim-soyisim">İsim SOYİSİM: Ramazan Uğur AKGÜN</p>
+                <p id="profil-kullanici-adi">Kullanıcı Adı: @rugurakgun</p>
+                <p id="profil-dogum-tarihi">Doğum tarihi: 01/11/2005</p>
                 <p class="hizli-menu">
                     <a href="#profil-istatistik">İstatistiklerim</a> &middot;
                     <a href="#onemli-sehirler">Önemli Şehirleri</a> &middot;
@@ -75,19 +74,19 @@
                 <ul class="bolme-ust">
                     <li class="bolme-kartlari">
                         <strong>Paylaşılan Rotalar</strong>
-                        <h3>4</h3>
+                        <h3 id="paylasilanRotaSayisi">0</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>Kaydedilen Rotalar</strong>
-                        <h3>9</h3>
+                        <h3 id="kaydedilenRotaSayisi">0</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>Beğenilen Rotalar</strong>
-                        <h3>23</h3>
+                        <h3 id="begenilenRotaSayisi">0</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>Toplam Gezilen Şehir</strong>
-                        <h3>5</h3>
+                        <h3 id="gezilenSehirSayisi">0</h3>
                     </li>
                 </ul>
             </section>
@@ -97,15 +96,15 @@
                 <ul class="bolme-ust">
                     <li class="bolme-kartlari">
                         <strong>En çok vakit geçirilen şehir(ler)</strong>
-                        <h3>Manisa/Ankara</h3>
+                        <h3 id="bulunulanSehirler">Manisa/Ankara</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>Favori Şehir</strong>
-                        <h3>Ankara</h3>
+                        <h3 id="favSehir">Ankara</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>En çok gitmek istediğin şehir</strong>
-                        <h3>İstanbul</h3>
+                        <h3 id="gitmekIstenenSehir">İstanbul</h3>
                     </li>
                 </ul>
             </section>
@@ -117,8 +116,18 @@
 
             <section id="paylasilan-rotalar">
                 <h2>Paylaştığım Rotalar</h2>
-                <p>Henüz paylaştığınız bir rota yok.</p>
-                <a href="sizlerdenGelenler.html">İlk rotanızı paylaşın</a>
+
+                <details id="rotaGoster">
+                    <summary id="rotaGosterButon">
+                        Rotalarımı Görüntüle    
+                    </summary>
+
+                    <div id="rota-karti" class="kaydirilabilir"></div>
+                </details>
+
+                
+
+                <a href="sizlerdenGelenler.html">Yeni rota paylaşın</a>
             </section>
 
             <form id="profilSekmesi">

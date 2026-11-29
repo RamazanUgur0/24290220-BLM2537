@@ -101,7 +101,7 @@
                             <option value="gaziantep">Gaziantep</option>
                             <option value="giresun">Giresun</option>
                             <option value="gumushane">Gümüşhane</option>
-                            <option value="hakkari">Hakkâri</option>
+                            <option value="hakkari">Hakkari</option>
                             <option value="hatay">Hatay</option>
                             <option value="igdir">Iğdır</option>
                             <option value="isparta">Isparta</option>
@@ -149,7 +149,7 @@
                     </p>
                     <div id="duraklarKutusu">
                         <hr>
-                        <p class="durak">
+                        <div class="durak">
                             <label for="saat1">1. Durak Saati:</label><br>
                             <input type="time" id="saat1" name="saat1">
                             <br><br>
@@ -159,11 +159,52 @@
                             <label for="etkinlikKategori1">Etkinliğin kategorisi</label><br>
                             <select id="etkinlikKategori1" name="etkinlikKategori1">
                                 <option value="dogalGuzellikler">Doğal Güzellikler</option>
-                                <option value="tarihiYerler">Tarihi Yerler (Yapay Güzellikler)</option>
+                                <option value="tarihiYerler">Tarihi ve Kültürel Yerler</option>
                                 <option value="yemek">Yeme-İçme</option>
-                                <option value="eglence">Eğlence ve Gece Hayatı</option>
+                                <option value="eglence">Eğlence ve Etkinlikler</option>
+                                <option value="muzeSanat">Müze ve Sanat</option>
+                                <option value="alisveris">Alışveriş ve Çarşılar</option>
+                                <option value="sporAktivite">Açık Hava Aktiviteleri</option>
                             </select>
-                        </p>
+                        </div>
+                        <hr>
+                        <div>
+                            <label for="saat1">2. Durak Saati:</label><br>
+                            <input type="time" id="saat2" name="saat2">
+                            <br><br>
+                            <label for="etkinlik2">Etkinlik:</label><br>
+                            <input type="text" id="etkinlik2" name="etkinlik2">
+                            <br><br>
+                            <label for="etkinlikKategori2">Etkinliğin kategorisi</label><br>
+                            <select id="etkinlikKategori2" name="etkinlikKategori2">
+                                <option value="dogalGuzellikler">Doğal Güzellikler</option>
+                                <option value="tarihiYerler">Tarihi ve Kültürel Yerler</option>
+                                <option value="yemek">Yeme-İçme</option>
+                                <option value="eglence">Eğlence ve Etkinlikler</option>
+                                <option value="muzeSanat">Müze ve Sanat</option>
+                                <option value="alisveris">Alışveriş ve Çarşılar</option>
+                                <option value="sporAktivite">Açık Hava Aktiviteleri</option>
+                            </select>
+                        </div>
+                        <hr>
+                        <div>
+                            <label for="saat1">3. Durak Saati:</label><br>
+                            <input type="time" id="saat3" name="saat3">
+                            <br><br>
+                            <label for="etkinlik3">Etkinlik:</label><br>
+                            <input type="text" id="etkinlik3" name="etkinlik3">
+                            <br><br>
+                            <label for="etkinlikKategori3">Etkinliğin kategorisi</label><br>
+                            <select id="etkinlikKategori3" name="etkinlikKategori3">
+                                <option value="dogalGuzellikler">Doğal Güzellikler</option>
+                                <option value="tarihiYerler">Tarihi ve Kültürel Yerler</option>
+                                <option value="yemek">Yeme-İçme</option>
+                                <option value="eglence">Eğlence ve Etkinlikler</option>
+                                <option value="muzeSanat">Müze ve Sanat</option>
+                                <option value="alisveris">Alışveriş ve Çarşılar</option>
+                                <option value="sporAktivite">Açık Hava Aktiviteleri</option>
+                            </select>
+                        </div>
                     </div>
                 
                     <p>
@@ -185,50 +226,8 @@
             <section id="topluluk-planlari">
                 <h2>Gezginlerden Gelen Rotalar</h2>
                 <p>Topluluğumuzun oluşturduğu günlük planlardan ilham alın.</p>
-                <div class="kaydirilabilir">
-                    <table id="toplulukPlanlariTablosu" border="1">
-                        <caption>Örnek Ankara Gezisi Planı / Ankara</caption>
-                        <thead>
-                            <tr>
-                                <th></th>
-                                <th>Durak Saati</th>
-                                <th>Etkinlik</th>
-                                <th>Etkinliğin Kategorisi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>09:00</td>
-                                <td>Anıtkabir Ziyareti</td>
-                                <td>Tarihi Yerler (Yapay Güzellikler)</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>11:00</td>
-                                <td>Kuğulu Park'ta Kahve Molası</td>
-                                <td>Doğal Güzellikler</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>14:00</td>
-                                <td>Hamamönü'nde Öğle Yemeği</td>
-                                <td>Yeme-İçme</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>17:00</td>
-                                <td>Atatürk Orman Çiftliği'nde Gezi</td>
-                                <td>Doğal Güzellikler</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>20:00</td>
-                                <td>Kızılay'da Akşam Yemeği ve Eğlence</td>
-                                <td>Eğlence ve Gece Hayatı</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div id="rota-karti" class="kaydirilabilir">
+                    
                 </div>
             </section>
         </main>
