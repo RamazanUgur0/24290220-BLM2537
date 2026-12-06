@@ -34,3 +34,4 @@ giris.html
 
 profil.html
 -Kullanıcıların kendi hesap bilgilerini ve profillerini görüntüleyebildiği sayfadır. Kullanıcı hesabına ait kişisel bilgiler ve ilgili profil işlemleri bu sayfada yer alır.
+-Kullanıcıların kendi hesap bilgilerini ve profillerini görüntüleyebildiği sayfadır. Kullanıcı hesabına ait kişisel bilgiler ve ilgili profil işlemleri bu sayfada yer alır.

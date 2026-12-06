@@ -153,9 +153,47 @@ function rotaKartiOlustur(rota){
    const aciklama = document.createElement("p");
    aciklama.textContent = rota.aciklama;
 
+   const rotaIslemleri = document.createElement("div");
+   rotaIslemleri.className = "rota-islemleri";
+
+   const begenButon = document.createElement("button");
+   begenButon.type = "button";
+   begenButon.className = "begen-butonu";
+   const begen = document.createElement("img");
+   begen.className = "begen";
+   begen.src = rota.begenildi ? "img/begenTrue.svg" : "img/begenFalse.svg";
+   begen.alt = rota.begenildi ? "Beğenildi" : "Beğenilmedi";
+
+   const begenmeSayisi = document.createElement("p");
+   begenmeSayisi.className = "begeni-sayisi";
+   begenmeSayisi.textContent = rota.begenmeSayisi;
+
+   const kaydetButon = document.createElement("button");
+   kaydetButon.type = "button";
+   kaydetButon.className = "kaydet-butonu";
+   const kaydet = document.createElement("img");
+   kaydet.className = "kaydet";
+   kaydet.src = rota.kaydedildi ? "img/kaydetTrue.svg" : "img/kaydetFalse.svg";
+   kaydet.alt = rota.kaydedildi ? "Kaydedildi" : "Kaydedilmedi";
+
+   begenButon.addEventListener("click", function(){
+      rotaBegen(rota.id);
+   });
+
+   kaydetButon.addEventListener("click", function(){
+      rotaKaydet(rota.id);
+   });
+
    kart.appendChild(ustMetin);
    kart.appendChild(rotaTablosuOlustur(rota));
    kart.appendChild(aciklama);
+   
+   begenButon.appendChild(begen);
+   begenButon.appendChild(begenmeSayisi);
+   rotaIslemleri.appendChild(begenButon);
+   kaydetButon.appendChild(kaydet);
+   rotaIslemleri.appendChild(kaydetButon);
+   kart.appendChild(rotaIslemleri);
 
    return kart;
 }
@@ -180,10 +218,25 @@ function rotaListesiDoldur(liste, rotalar, profil = false){
          silButon.type = "button";
          silButon.textContent = "Rotayı Sil";
 
+         const duzenleButon = document.createElement("button");
+         duzenleButon.type = "button";
+         duzenleButon.textContent = "Rotayı Düzenle";
+         duzenleButon.className = "yanbos";
+
          silButon.addEventListener("click", function(){
+            const onay = confirm("Bu rotayı silmek istediğinize emin misiniz?");
+
+            if (!onay) {
+               return;
+            }
             rotaSil(rota.id);
          });
 
+         duzenleButon.addEventListener("click", function(){
+            window.location.href = `sizlerdenGelenler.html?duzenle=${rota.id}#plan-olustur`;
+         });
+
+         kart.appendChild(duzenleButon);
          kart.appendChild(silButon);
       }
 
@@ -200,9 +253,15 @@ function rotalariGoster(){
    const profil = document.getElementById("paylasilan-rotalar") !== null;
    rotaListesiDoldur(liste, rotalar, profil);
 
-   const sayac = document.getElementById("paylasilanRotaSayisi");
-   if (sayac){
-      sayac.textContent = rotalar.length;
+   profilIstatistikleriGoster(rotalar);
+
+   const kayitliListe = document.getElementById("kayitli-rota-karti");
+
+   if (kayitliListe) {
+      const kayitliRotalar = rotalar.filter(function(rota){
+         return rota.kaydedildi === true;
+      });
+      rotaListesiDoldur(kayitliListe, kayitliRotalar);
    }
 }
 
@@ -218,6 +277,57 @@ function rotaSil(id){
 
    rotalariKaydet(rotalar);
    rotalariGoster();
+}
+
+function rotaBegen(id){
+   const rotalar = rotalariGetir();
+   for (let i = 0; i < rotalar.length; i++) {
+      if (rotalar[i].id === id) {
+         if (rotalar[i].begenildi){
+            rotalar[i].begenildi = false;
+            if (rotalar[i].begenmeSayisi > 0 ){
+               rotalar[i].begenmeSayisi--;
+            }
+         }
+         else{
+            rotalar[i].begenildi = true;
+            rotalar[i].begenmeSayisi++;
+         }
+
+         break;
+      }
+   }
+   rotalariKaydet(rotalar);
+   rotalariGoster();
+}
+
+function rotaKaydet(id){
+   const rotalar = rotalariGetir();
+   for (let i = 0; i < rotalar.length; i++) {
+      if (rotalar[i].id === id) {
+         rotalar[i].kaydedildi = !rotalar[i].kaydedildi;
+         break;
+      }
+   }
+   rotalariKaydet(rotalar);
+   rotalariGoster();
+}
+
+function profilIstatistikleriGoster(rotalar){
+   const paylasilanSayac = document.getElementById("paylasilanRotaSayisi");
+   const begenilenSayac = document.getElementById("begenilenRotaSayisi");
+   const kaydedilenSayac = document.getElementById("kaydedilenRotaSayisi");
+
+   const begenilenRotalar = rotalar.filter(function(rota){
+      return rota.begenildi === true;
+   })
+   const kaydedilenRotalar = rotalar.filter(function(rota){
+      return rota.kaydedildi === true;
+   })
+
+   if (paylasilanSayac) paylasilanSayac.textContent = rotalar.length;
+   if (begenilenSayac) begenilenSayac.textContent = begenilenRotalar.length;
+   if (kaydedilenSayac) kaydedilenSayac.textContent = kaydedilenRotalar.length;
 }
 /*Her sayfada olacaklar bitiş */
 
@@ -280,14 +390,49 @@ if (geziForm) {
 
 /*sizlerdenGelenler.html başlangıç */
 const planForm = document.getElementById("saatlikPlanFormu");
-
 if (planForm) {
    const btnDurakEkle = document.getElementById("btnDurakEkle");
    const btnDurakCikar = document.getElementById("btnDurakCikar");
    const durakKutusu = document.getElementById("duraklarKutusu");
    let durakSayisi = 3;
 
-   btnDurakEkle.addEventListener("click", function(event){
+   const parametreler = new URLSearchParams(window.location.search);
+   const duzenlenecekId = parametreler.get("duzenle");
+
+   let duzenlenecekRota = null;
+
+   if (duzenlenecekId !== null){
+      const rotalar = rotalariGetir();
+
+      for (let i = 0;i < rotalar.length; i++){
+         if (rotalar[i].id === duzenlenecekId){
+            duzenlenecekRota = rotalar[i];
+            break;
+         }
+      }
+   }
+
+   if (duzenlenecekRota !== null){
+      document.getElementById("planGonderButon").textContent = "Değişiklikleri Kaydet";
+      document.getElementById("planBasligi").value = duzenlenecekRota.planBaslik;
+      document.getElementById("sehir").value = duzenlenecekRota.sehir;
+      document.getElementById("aciklama").value = duzenlenecekRota.aciklama;
+
+      while(durakSayisi < duzenlenecekRota.durakBilgileri.length){
+         durakEkle();
+      }
+
+      for (let i = 0;i < duzenlenecekRota.durakBilgileri.length; i++){
+         const durak = duzenlenecekRota.durakBilgileri[i];
+
+         document.getElementById(`saat${i+1}`).value = durak.saat;
+         document.getElementById(`etkinlik${i+1}`).value = durak.etkinlik;
+         document.getElementById(`etkinlikKategori${i+1}`).value = durak.kategori;
+      }
+   }
+
+   
+   function durakEkle(){
       durakSayisi++;
       const yeniDurak = document.createElement("div");
       yeniDurak.className = "durak";
@@ -313,6 +458,10 @@ if (planForm) {
       `;
 
       durakKutusu.appendChild(yeniDurak);
+   }
+
+   btnDurakEkle.addEventListener("click", function(){
+      durakEkle();
    });
 
    btnDurakCikar.addEventListener("click", function(event){
@@ -325,7 +474,7 @@ if (planForm) {
       }
    });
 
-   planForm.addEventListener("submit", function(event) {             //gönder tuşuna basıldığında
+   planForm.addEventListener("submit", function(event) {
       event.preventDefault();
 
       const hataMesaji = document.getElementById("hataMesajiOrtada");
@@ -360,22 +509,52 @@ if (planForm) {
          });
       }
 
-      onayMesaji.textContent = "Planınız başarıyla alındı!";
+      const rotalar = rotalariGetir();
 
-      const planData = {
+      if (duzenlenecekId !== null){
+         let rotaBulundu = false;
+
+         for (let i = 0;i < rotalar.length;i++){
+            if (rotalar[i].id === duzenlenecekId){
+               rotalar[i].planBaslik = planBaslik;
+               rotalar[i].sehir = sehir;
+               rotalar[i].aciklama = aciklama;
+               rotalar[i].durakBilgileri = durakBilgileri;
+
+               rotaBulundu = true;
+               break;
+            }
+         }
+         if (!rotaBulundu){
+            hataMesaji.textContent = "Düzenlenecek rota bulunamadı!";
+            return;
+         }
+      }
+      else{
+         const planData = {
             id: crypto.randomUUID(),
             planBaslik: planBaslik,
             sehir: sehir,
             aciklama: aciklama,
-            durakBilgileri: durakBilgileri
-      };
+            durakBilgileri: durakBilgileri,
+            begenildi: false,
+            kaydedildi: false,
+            begenmeSayisi: 0
+         };
 
-      const rotalar = rotalariGetir();
       rotalar.push(planData);
+
+      onayMesaji.textContent = "Planınız başarıyla alındı!";
+      }
       rotalariKaydet(rotalar);
+
+      if (duzenlenecekId !== null){
+         window.location.href = "profil.html#paylasilan-rotalar";
+         return;
+      }
+
       rotalariGoster();
 
-      console.log(planData);
       planForm.reset();
 
       while(durakSayisi > 3){

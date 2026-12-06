@@ -284,6 +284,10 @@ footer{
    margin-top: 15px;
 }
 
+.sayfa-foto {
+    border-radius: 12px;
+}
+
 .rota-karti th, .rota-karti td {
    border: 1px solid #aaa;
    padding: 12px;
@@ -293,6 +297,65 @@ footer{
 .rota-karti th {
    background-color: var(--link-vurgu);
    color: var(--arkaplan);
+}
+
+.begen-butonu {
+   height: 28px;
+   background-color: transparent;
+   border: none;
+   padding: 5px;
+   margin: 0;
+   cursor: pointer;
+   display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.begen-butonu:hover {
+   background-color: transparent;
+   transform: scale(1.15);
+}
+
+.begen {
+   width: 28px;
+   height: 28px;
+   object-fit: contain;
+}
+
+.kaydet-butonu {
+   background-color: transparent;
+   border: none;
+   padding: 5px;
+   margin: 0;
+   cursor: pointer;
+}
+
+.kaydet-butonu:hover {
+   background-color: transparent;
+   transform: scale(1.15);
+}
+
+.kaydet {
+   width: 28px;
+   height: 28px;
+}
+
+.begeni-sayisi {
+   font-size: 0.95rem;
+   font-weight: 600;
+   color: var(--yazi);
+}
+
+.rota-islemleri {
+   display: flex;
+   align-items: center;
+   gap: 15px;
+   justify-content: space-between;
+   border-top: 1px solid #aaa;
+}
+
+.yanbos {
+    margin-right: 10px;
 }
 
 @media (max-width: 1046px) and (min-width: 710px) {
@@ -313,6 +376,13 @@ footer{
         text-align: center;
         width: 100%;
         padding: 12px;
+    }
+
+    .sayfa-foto {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 10px auto;
     }
 
     #kayit-ol, #giris-yap {
@@ -348,6 +418,14 @@ footer{
         max-height: 100vh;
         max-height: 100dvh;
         overflow-y: auto;
+    }
+
+    .sayfa-foto {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+        margin: 10px auto;
     }
 
     #logo {
