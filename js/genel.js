@@ -332,10 +332,48 @@ function profilIstatistikleriGoster(rotalar){
 /*Her sayfada olacaklar bitiş */
 
 /*sehirler.html başlangıç */
+
+async function sehirVerileriniGetir() {
+   const kayitliVeri = localStorage.getItem("sehirVerileri");
+
+   if (kayitliVeri !== null) {
+      return JSON.parse(kayitliVeri);
+   }
+
+   const cevap = await fetch("js/sehirler.json");
+   const veri = await cevap.json();
+
+   localStorage.setItem("sehirVerileri", JSON.stringify(veri));
+
+   return veri;
+}
+
+function hatirlananSehriSec(sehirVerileri) {
+   const hatirlananSehir = localStorage.getItem("secilenSehir");
+
+   if (hatirlananSehir === null || !sehirVerileri[hatirlananSehir]) return;
+
+   document.getElementById("sehirSecimi").value = hatirlananSehir;
+
+   localStorage.removeItem("secilenSehir");
+}
+
+async function sehirlerSayfasiniHazirla() {
+   try {
+      const sehirVerileri = await sehirVerileriniGetir();
+      hatirlananSehriSec(sehirVerileri);
+   }
+   catch (hata) {
+      console.error("Şehir verileri yüklenemedi:", hata);
+      document.getElementById("hataMesajiSolda").textContent = "Şehir verileri yüklenemedi. Sayfayı Live Server ile açtığınızdan emin olun.";
+   }
+}
+
 const geziForm = document.getElementById("geziFormu");
 
 if (geziForm) {
-   
+   sehirlerSayfasiniHazirla();
+
    geziForm.addEventListener("submit", function(event) {
       event.preventDefault();
 
@@ -387,6 +425,16 @@ if (geziForm) {
 
 }
 /*sehirler.html bitiş */
+
+/*index.html başlangıç */
+const populerSehirKartlari = document.querySelectorAll(".link-bolme-karti[data-sehir]");
+
+for (const kart of populerSehirKartlari) {
+   kart.addEventListener("click", function(){
+      localStorage.setItem("secilenSehir", kart.dataset.sehir);
+   });
+}
+/*index.html bitiş */
 
 /*sizlerdenGelenler.html başlangıç */
 const planForm = document.getElementById("saatlikPlanFormu");
