@@ -68,7 +68,7 @@ header {
 
 .kaydirilabilir table {
     width: 100%;
-    min-width: 480px; /* dar ekranda sütunlar ezilmesin, kaydırma devreye girsin */
+    min-width: 480px;
     border-collapse: collapse;
 }
 
@@ -277,6 +277,16 @@ footer{
     color: var(--onay);
 }
 
+.plan-uyari {
+    color: var(--dikkat);
+    font-weight: bold;
+}
+
+.plan-onay {
+    color: var(--onay);
+    font-weight: bold;
+}
+
 .rota-karti{
    border: 1px solid var(--arkaplan);
    border-radius: 10px;
@@ -288,13 +298,14 @@ footer{
     border-radius: 12px;
 }
 
-.rota-karti th, .rota-karti td {
+.rota-karti th, .rota-karti td,
+#olusturulanPlan th, #olusturulanPlan td {
    border: 1px solid #aaa;
    padding: 12px;
    text-align: center;
 }
 
-.rota-karti th {
+.rota-karti th, #olusturulanPlan th {
    background-color: var(--link-vurgu);
    color: var(--arkaplan);
 }

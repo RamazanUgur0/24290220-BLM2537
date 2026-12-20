@@ -56,9 +56,9 @@
                 <p>
                     <img src="img/pp.svg" alt="Profil Resmi" height="100">
                 </p>
-                <p id="profil-isim-soyisim">İsim SOYİSİM: Ramazan Uğur AKGÜN</p>
-                <p id="profil-kullanici-adi">Kullanıcı Adı: @rugurakgun</p>
-                <p id="profil-dogum-tarihi">Doğum tarihi: 01/11/2005</p>
+                <p id="profil-isim-soyisim">İsim SOYİSİM: <span id="profilIsim">Ramazan Uğur AKGÜN</span></p>
+                <p id="profil-kullanici-adi">Kullanıcı Adı: @<span id="profilKullaniciAdi">rugurakgun</span></p>
+                <p id="profil-dogum-tarihi">Doğum tarihi: <span id="profilDogumTarihi">01/11/2005</span></p>
                 <p class="hizli-menu">
                     <a href="#profil-istatistik">İstatistiklerim</a> &middot;
                     <a href="#onemli-sehirler">Önemli Şehirleri</a> &middot;
@@ -66,7 +66,25 @@
                     <a href="#paylasilan-rotalar">Paylaştığım Rotalar</a> &middot;
                     <a href="#profilSekmesi">Hesap Bilgileri</a>
                 </p>
-                <button type="button" class="ortala">Profili Düzenle</button>
+                <button type="button" class="ortala" id="profilDuzenleButon">Profili Düzenle</button>
+
+                <form id="profilDuzenleFormu" hidden novalidate>
+                    <p>
+                        <label for="duzenleIsim">İsim Soyisim:</label><br>
+                        <input type="text" id="duzenleIsim" name="duzenleIsim">
+                    </p>
+                    <p>
+                        <label for="duzenleKullaniciAdi">Kullanıcı Adı:</label><br>
+                        <input type="text" id="duzenleKullaniciAdi" name="duzenleKullaniciAdi">
+                    </p>
+                    <p>
+                        <label for="duzenleDogumTarihi">Doğum Tarihi:</label><br>
+                        <input type="date" id="duzenleDogumTarihi" name="duzenleDogumTarihi">
+                    </p>
+                    <button type="submit">Kaydet</button>
+                    <button type="button" id="profilDuzenleIptal">İptal</button>
+                </form>
+                <p id="profilMesaji"></p>
             </section>
 
             <section id="profil-istatistik">
@@ -83,10 +101,6 @@
                     <li class="bolme-kartlari">
                         <strong>Beğenilen Rotalar</strong>
                         <h3 id="begenilenRotaSayisi">0</h3>
-                    </li>
-                    <li class="bolme-kartlari">
-                        <strong>Toplam Gezilen Şehir</strong>
-                        <h3 id="gezilenSehirSayisi">0</h3>
                     </li>
                 </ul>
             </section>
@@ -144,10 +158,10 @@
                     <br>
                     <div id="eposta-degistir-icerik">
                         <label for="mevcut-email">Eski E-posta Adresiniz:</label>
-                        <input type="email" id="mevcut-email">
+                        <input type="email" id="mevcut-email" autocomplete="username">
 
                         <label for="yeni-email">Yeni E-posta Adresi:</label>
-                        <input type="email" id="yeni-email" placeholder="ornek@gmail.com">
+                        <input type="email" id="yeni-email" placeholder="ornek@gmail.com" autocomplete="email">
 
                         <button type="button" class="dikkat">E-posta Adresini Güncelle</button>
                     </div>
@@ -159,15 +173,15 @@
                     <div id="sifre-degistir-icerik">
                         <p>
                             <label for="mevcutSifre">Mevcut Şifre:</label><br>
-                            <input type="password" id="mevcutSifre" name="mevcutSifre" required>
+                            <input type="password" id="mevcutSifre" name="mevcutSifre" autocomplete="current-password" required>
                         </p>
                         <p>
                             <label for="yeniSifre">Yeni Şifre:</label><br>
-                            <input type="password" id="yeniSifre" name="yeniSifre" minlength="8" required>
+                            <input type="password" id="yeniSifre" name="yeniSifre" minlength="8" autocomplete="new-password" required>
                         </p>
                         <p>
                             <label for="yeniSifreTekrar">Yeni Şifreyi Onayla:</label><br>
-                            <input type="password" id="yeniSifreTekrar" name="yeniSifreTekrar" minlength="8" required>
+                            <input type="password" id="yeniSifreTekrar" name="yeniSifreTekrar" minlength="8" autocomplete="new-password" required>
                         </p>
                         <button type="submit" class="dikkat">Şifreyi Güncelle</button>
                     </div>

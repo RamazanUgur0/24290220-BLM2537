@@ -44,4 +44,18 @@
   stroke-dashoffset: 0;
   opacity: 1;
 }
+
+#yerListesi ul {
+  display: block;
+  list-style: disc;
+  padding-left: 20px;
+}
+
+#yerListesi li {
+  margin-bottom: 8px;
+}
+
+#olusturulanPlan:empty {
+  display: none;
+}
 /*sehirler.css*/

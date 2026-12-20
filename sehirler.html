@@ -52,182 +52,124 @@
 
         <main>
             <img src="img/turkiyeHaritasi.png" alt="Türkiye haritası" width="860" height="415" class="sayfa-foto">
-            <form id="geziFormu">
-                <h1>Kendine özel şehir planını oluştur.</h1>
-                <p>
-                    <label for="sehirSecimi">Hangi şehirde gezeceksiniz?</label><br>
-                    <select id="sehirSecimi" name="sehirSecimi">
-                            <option value="" disabled selected>Şehir seç</option>
-                            <option value="ankara">Ankara</option>
-                            <option value="istanbul">İstanbul</option>
-                            <option value="izmir">İzmir</option>
-                            <option value="adana">Adana</option>
-                            <option value="adiyaman">Adıyaman</option>
-                            <option value="afyonkarahisar">Afyonkarahisar</option>
-                            <option value="agri">Ağrı</option>
-                            <option value="aksaray">Aksaray</option>
-                            <option value="amasya">Amasya</option>
-                            <option value="antalya">Antalya</option>
-                            <option value="ardahan">Ardahan</option>
-                            <option value="artvin">Artvin</option>
-                            <option value="aydin">Aydın</option>
-                            <option value="balikesir">Balıkesir</option>
-                            <option value="bartin">Bartın</option>
-                            <option value="batman">Batman</option>
-                            <option value="bayburt">Bayburt</option>
-                            <option value="bilecik">Bilecik</option>
-                            <option value="bingol">Bingöl</option>
-                            <option value="bitlis">Bitlis</option>
-                            <option value="bolu">Bolu</option>
-                            <option value="burdur">Burdur</option>
-                            <option value="bursa">Bursa</option>
-                            <option value="canakkale">Çanakkale</option>
-                            <option value="cankiri">Çankırı</option>
-                            <option value="corum">Çorum</option>
-                            <option value="denizli">Denizli</option>
-                            <option value="diyarbakir">Diyarbakır</option>
-                            <option value="duzce">Düzce</option>
-                            <option value="edirne">Edirne</option>
-                            <option value="elazig">Elazığ</option>
-                            <option value="erzincan">Erzincan</option>
-                            <option value="erzurum">Erzurum</option>
-                            <option value="eskisehir">Eskişehir</option>
-                            <option value="gaziantep">Gaziantep</option>
-                            <option value="giresun">Giresun</option>
-                            <option value="gumushane">Gümüşhane</option>
-                            <option value="hakkari">Hakkâri</option>
-                            <option value="hatay">Hatay</option>
-                            <option value="igdir">Iğdır</option>
-                            <option value="isparta">Isparta</option>
-                            <option value="kahramanmaras">Kahramanmaraş</option>
-                            <option value="karabuk">Karabük</option>
-                            <option value="karaman">Karaman</option>
-                            <option value="kars">Kars</option>
-                            <option value="kastamonu">Kastamonu</option>
-                            <option value="kayseri">Kayseri</option>
-                            <option value="kirikkale">Kırıkkale</option>
-                            <option value="kirklareli">Kırklareli</option>
-                            <option value="kirsehir">Kırşehir</option>
-                            <option value="kilis">Kilis</option>
-                            <option value="kocaeli">Kocaeli</option>
-                            <option value="konya">Konya</option>
-                            <option value="kutahya">Kütahya</option>
-                            <option value="malatya">Malatya</option>
-                            <option value="manisa">Manisa</option>
-                            <option value="mardin">Mardin</option>
-                            <option value="mersin">Mersin</option>
-                            <option value="mugla">Muğla</option>
-                            <option value="mus">Muş</option>
-                            <option value="nevsehir">Nevşehir</option>
-                            <option value="nigde">Niğde</option>
-                            <option value="ordu">Ordu</option>
-                            <option value="osmaniye">Osmaniye</option>
-                            <option value="rize">Rize</option>
-                            <option value="sakarya">Sakarya</option>
-                            <option value="samsun">Samsun</option>
-                            <option value="sanliurfa">Şanlıurfa</option>
-                            <option value="siirt">Siirt</option>
-                            <option value="sinop">Sinop</option>
-                            <option value="sivas">Sivas</option>
-                            <option value="sirnak">Şırnak</option>
-                            <option value="tekirdag">Tekirdağ</option>
-                            <option value="tokat">Tokat</option>
-                            <option value="trabzon">Trabzon</option>
-                            <option value="tunceli">Tunceli</option>
-                            <option value="usak">Uşak</option>
-                            <option value="van">Van</option>
-                            <option value="yalova">Yalova</option>
-                            <option value="yozgat">Yozgat</option>
-                            <option value="zonguldak">Zonguldak</option>
+            <div id="planAlani">
+                <form id="geziFormu" novalidate>
+                    <h1>Kendine özel şehir planını oluştur.</h1>
+                    <p>
+                        <label for="bolgeSecimi">Hangi bölgeyle ilgileniyorsunuz?</label><br>
+                        <select id="bolgeSecimi" name="bolgeSecimi">
+                            <option value="" selected>Tüm Bölgeler</option>
                         </select>
-                </p>
-                <p>
-                    <label for="gunSayisi">Kaç gün kalacaksınız?</label><br>
-                    <input type="number" id="gunSayisi" name="gunSayisi" min="1" max="3">
-                </p>
-                <div class="checkbox-wrapper">
-                    <input type="checkbox" class="check" id="kategori-dogal" name="gezmeKategori" value="dogalGuzellikler">
-                    <label for="kategori-dogal" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Doğal Güzellikler</span>
-                    </label>
-                    <br>
-                    <input type="checkbox" class="check" id="kategori-tarih" name="gezmeKategori" value="tarihiYerler">
-                    <label for="kategori-tarih" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Tarihi ve Kültürel Yerler</span>
-                    </label>
-                    <br>
-                    <input type="checkbox" class="check" id="kategori-yemek" name="gezmeKategori" value="yemek">
-                    <label for="kategori-yemek" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Yeme-İçme</span>
-                    </label>
-                    <br>
-                    <input type="checkbox" class="check" id="kategori-eglence" name="gezmeKategori" value="eglence">
-                    <label for="kategori-eglence" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Eğlence ve Etkinlikler</span>
-                    </label>
-                    <br>
-                    <input type="checkbox" class="check" id="kategori-sanat" name="sanatKategori" value="muzeSanat">
-                    <label for="kategori-sanat" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Müze ve Sanat</span>
-                    </label>
-                    <br>
-                    <input type="checkbox" class="check" id="kategori-avm" name="avmKategori" value="alisveris">
-                    <label for="kategori-avm" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Alışveriş ve Çarşılar</span>
-                    </label>
-                    <br>
-                    <input type="checkbox" class="check" id="kategori-doga" name="dogaKategori" value="sporAktivite">
-                    <label for="kategori-doga" class="label">
-                        <svg width="45" height="45" viewBox="0 0 95 95">
-                            <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
-                            <g transform="translate(0,-952.36222)">
-                                <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
-                            </g>
-                        </svg>
-                        <span>Açık Hava Aktiviteleri</span>
-                    </label>
-                </div>
+                    </p>
+                    <p>
+                        <label for="sehirSecimi">Hangi şehirde gezeceksiniz?</label><br>
+                        <select id="sehirSecimi" name="sehirSecimi">
+                            <option value="" disabled selected>Şehir seç</option>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="gunSayisi">Kaç gün kalacaksınız?</label><br>
+                        <input type="number" id="gunSayisi" name="gunSayisi" min="1" max="3">
+                    </p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" class="check" id="kategori-dogal" name="gezmeKategori" value="dogalGuzellikler">
+                        <label for="kategori-dogal" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Doğal Güzellikler</span>
+                        </label>
+                        <br>
+                        <input type="checkbox" class="check" id="kategori-tarih" name="gezmeKategori" value="tarihiYerler">
+                        <label for="kategori-tarih" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Tarihi ve Kültürel Yerler</span>
+                        </label>
+                        <br>
+                        <input type="checkbox" class="check" id="kategori-yemek" name="gezmeKategori" value="yemek">
+                        <label for="kategori-yemek" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Yeme-İçme</span>
+                        </label>
+                        <br>
+                        <input type="checkbox" class="check" id="kategori-eglence" name="gezmeKategori" value="eglence">
+                        <label for="kategori-eglence" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Eğlence ve Etkinlikler</span>
+                        </label>
+                        <br>
+                        <input type="checkbox" class="check" id="kategori-sanat" name="gezmeKategori" value="muzeSanat">
+                        <label for="kategori-sanat" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Müze ve Sanat</span>
+                        </label>
+                        <br>
+                        <input type="checkbox" class="check" id="kategori-avm" name="gezmeKategori" value="alisveris">
+                        <label for="kategori-avm" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Alışveriş ve Çarşılar</span>
+                        </label>
+                        <br>
+                        <input type="checkbox" class="check" id="kategori-doga" name="gezmeKategori" value="sporAktivite">
+                        <label for="kategori-doga" class="label">
+                            <svg width="45" height="45" viewBox="0 0 95 95">
+                                <rect x="30" y="20" width="50" height="50" stroke="black" fill="none"></rect>
+                                <g transform="translate(0,-952.36222)">
+                                    <path d="m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4" stroke="black" stroke-width="3" fill="none" class="path1"></path>
+                                </g>
+                            </svg>
+                            <span>Açık Hava Aktiviteleri</span>
+                        </label>
+                    </div>
 
-                <p id="hataMesajiSolda"></p>
-                <p id="onayMesajiSolda"></p>
-                <button type="submit">Planımı Oluştur</button>
-            </form>
+                    <p id="hataMesajiSolda"></p>
+                    <p id="onayMesajiSolda"></p>
+                    <button type="submit">Planımı Oluştur</button>
+                </form>
+                <section id="olusturulanPlan"></section>
+            </div>
+
+            <hr>
+
+            <div id="rehberAlani">
+                <section id="gezilecekYerler">
+                    <h2>Gezilecek Yerler</h2>
+                    <p>
+                        <label for="yerArama">Yer ara</label><br>
+                        <input type="search" id="yerArama" name="yerArama" placeholder="Örn: kale, müze, çarşı" disabled>
+                    </p>
+                    <p id="yerSonucBilgisi">Gezilecek yerleri görmek için bir şehir seçin.</p>
+                    <div id="yerListesi"></div>
+                </section>
+            </div>
         </main>
 
         <footer>
