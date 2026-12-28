@@ -55,7 +55,7 @@
             
             <section id="kayit-ol">
                 <h2>Kayıt Ol</h2>
-                <form id="kayitFormu">
+                <form id="kayitFormu" novalidate>
                     <p>
                         <label for="eposta">E-posta Adresi:</label><br>
                         <input type="email" id="eposta" name="eposta" placeholder="ornek@gmail.com" autocomplete="username" required>
@@ -69,6 +69,7 @@
                         <input type="password" id="sifreTekrar" name="sifreTekrar" minlength="8" autocomplete="new-password" required>
                     </p>
                     <button type="submit">Kayıt Ol</button>
+                    <p id="kayitMesaji"></p>
                 </form>
                 <p>Zaten bir hesabınız var mı? <a href="giris.html">Giriş Yap</a></p>
             </section>

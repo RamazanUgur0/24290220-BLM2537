@@ -64,12 +64,16 @@ function rotaTablosuOlustur(rota) {
    return tabloOlustur(["Saat", "Etkinlik", "Kategori"], satirlar);
 }
 
+function sehirAdiniGetir(sehir) {
+   return sehirVerileri[sehir] ? sehirVerileri[sehir].ad : sehir;
+}
+
 function rotaKartiOlustur(rota){
    const kart = document.createElement("div");
    kart.className = "rota-karti";
    const baslik = rota.planBaslik;
 
-   const sehir = sehirVerileri[rota.sehir] ? sehirVerileri[rota.sehir].ad : rota.sehir;
+   const sehir = sehirAdiniGetir(rota.sehir);
    const ustMetin = document.createElement("h3");
    ustMetin.textContent = `${baslik} / ${sehir}`;
    const aciklama = document.createElement("p");
@@ -235,6 +239,26 @@ function rotaKaydet(id){
    rotalariGoster();
 }
 
+function enCokGecenSehirler(rotalar) {
+   if (rotalar.length === 0) return "Henüz yok";
+
+   const sayilar = {};
+
+   for (const rota of rotalar) {
+      sayilar[rota.sehir] = (sayilar[rota.sehir] || 0) + 1;
+   }
+
+   const enYuksekSayi = Math.max(...Object.values(sayilar));
+
+   const sehirler = Object.keys(sayilar).filter(function(sehir){
+      return sayilar[sehir] === enYuksekSayi;
+   });
+
+   return sehirler.map(function(sehir){
+      return sehirAdiniGetir(sehir);
+   }).join(" / ");
+}
+
 function profilIstatistikleriGoster(rotalar){
    const paylasilanSayac = document.getElementById("paylasilanRotaSayisi");
    const begenilenSayac = document.getElementById("begenilenRotaSayisi");
@@ -250,6 +274,14 @@ function profilIstatistikleriGoster(rotalar){
    if (paylasilanSayac) paylasilanSayac.textContent = rotalar.length;
    if (begenilenSayac) begenilenSayac.textContent = begenilenRotalar.length;
    if (kaydedilenSayac) kaydedilenSayac.textContent = kaydedilenRotalar.length;
+
+   const bulunulanSehirler = document.getElementById("bulunulanSehirler");
+   const favSehir = document.getElementById("favSehir");
+   const gitmekIstenenSehir = document.getElementById("gitmekIstenenSehir");
+
+   if (bulunulanSehirler) bulunulanSehirler.textContent = enCokGecenSehirler(rotalar);
+   if (favSehir) favSehir.textContent = enCokGecenSehirler(begenilenRotalar);
+   if (gitmekIstenenSehir) gitmekIstenenSehir.textContent = enCokGecenSehirler(kaydedilenRotalar);
 }
 /*Her sayfada olacaklar bitiş */
 
@@ -859,7 +891,212 @@ if (profilDuzenleFormu) {
       profilMesaji.textContent = "Profiliniz güncellendi!";
    });
 }
+
+const profilSekmesi = document.getElementById("profilSekmesi");
+
+if (profilSekmesi) {
+   profilSekmesi.addEventListener("submit", function(event){
+      event.preventDefault();
+
+      const sifreMesaji = document.getElementById("sifreMesaji");
+      const mevcutSifre = document.getElementById("mevcutSifre").value;
+      const yeniSifre = document.getElementById("yeniSifre").value;
+      const yeniSifreTekrar = document.getElementById("yeniSifreTekrar").value;
+
+      sifreMesaji.className = "plan-uyari";
+
+      if (mevcutSifre === "" || yeniSifre === "" || yeniSifreTekrar === "") {
+         sifreMesaji.textContent = "Lütfen tüm şifre alanlarını doldurun.";
+         return;
+      }
+
+      if (mevcutSifre !== localStorage.getItem("profilSifre")) {
+         sifreMesaji.textContent = "Mevcut şifreniz hatalı.";
+         return;
+      }
+
+      if (yeniSifre.length < 8) {
+         sifreMesaji.textContent = "Yeni şifreniz en az 8 karakter olmalıdır.";
+         return;
+      }
+
+      if (yeniSifre === mevcutSifre) {
+         sifreMesaji.textContent = "Yeni şifreniz mevcut şifrenizden farklı olmalıdır.";
+         return;
+      }
+
+      if (yeniSifre !== yeniSifreTekrar) {
+         sifreMesaji.textContent = "Yeni şifreler birbiriyle eşleşmiyor.";
+         return;
+      }
+
+      localStorage.setItem("profilSifre", yeniSifre);
+      profilSekmesi.reset();
+
+      sifreMesaji.className = "plan-onay";
+      sifreMesaji.textContent = "Şifreniz güncellendi!";
+   });
+
+   const profilEposta = document.getElementById("profilEposta");
+   const kayitliEposta = localStorage.getItem("profilEposta");
+
+   if (kayitliEposta !== null) {
+      profilEposta.textContent = kayitliEposta;
+   }
+
+   function girisYapanEpostayiGoster() {
+      if (localStorage.getItem("girisYapildi") === "true") {
+         document.getElementById("girisYapanEposta").textContent = localStorage.getItem("profilEposta");
+      }
+   }
+
+   girisYapanEpostayiGoster();
+
+   document.getElementById("epostaGuncelleButon").addEventListener("click", function(){
+      const epostaMesaji = document.getElementById("epostaMesaji");
+      const eskiEposta = document.getElementById("mevcut-email").value.trim();
+      const yeniEposta = document.getElementById("yeni-email").value.trim();
+
+      epostaMesaji.className = "plan-uyari";
+
+      if (eskiEposta === "" || yeniEposta === "") {
+         epostaMesaji.textContent = "Lütfen iki e-posta alanını da doldurun.";
+         return;
+      }
+
+      if (eskiEposta !== profilEposta.textContent) {
+         epostaMesaji.textContent = "Eski e-posta adresiniz hatalı.";
+         return;
+      }
+
+      if (!epostaGecerliMi(yeniEposta)) {
+         epostaMesaji.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+         return;
+      }
+
+      if (yeniEposta === eskiEposta) {
+         epostaMesaji.textContent = "Yeni e-posta adresiniz eskisinden farklı olmalıdır.";
+         return;
+      }
+
+      localStorage.setItem("profilEposta", yeniEposta);
+      profilEposta.textContent = yeniEposta;
+      girisYapanEpostayiGoster();
+      profilSekmesi.reset();
+
+      epostaMesaji.className = "plan-onay";
+      epostaMesaji.textContent = "E-posta adresiniz güncellendi!";
+   });
+
+   document.getElementById("cikisYapButon").addEventListener("click", function(){
+      const onay = confirm("Çıkış yapmak istediğinize emin misiniz?");
+
+      if (onay) {
+         localStorage.removeItem("girisYapildi");
+         window.location.href = "giris.html";
+      }
+   });
+}
 /*profil.html bitiş */
+
+/*giris.html ve kayit.html başlangıç */
+function epostaGecerliMi(eposta) {
+   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta);
+}
+
+const girisFormu = document.getElementById("girisFormu");
+
+if (girisFormu) {
+   girisFormu.addEventListener("submit", function(event){
+      event.preventDefault();
+
+      const girisMesaji = document.getElementById("girisMesaji");
+      const eposta = document.getElementById("eposta").value.trim();
+      const sifre = document.getElementById("sifre").value;
+
+      girisMesaji.className = "plan-uyari";
+
+      if (eposta === "" || sifre === "") {
+         girisMesaji.textContent = "Lütfen e-posta ve şifrenizi girin.";
+         return;
+      }
+
+      if (!epostaGecerliMi(eposta)) {
+         girisMesaji.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+         return;
+      }
+
+      if (sifre.length < 8) {
+         girisMesaji.textContent = "Şifreniz en az 8 karakter olmalıdır.";
+         return;
+      }
+
+      if (eposta !== localStorage.getItem("profilEposta")) {
+         girisMesaji.textContent = "Bu e-posta ile kayıtlı bir hesap bulunamadı.";
+         return;
+      }
+
+      if (sifre !== localStorage.getItem("profilSifre")) {
+         girisMesaji.textContent = "Şifreniz hatalı.";
+         return;
+      }
+
+      localStorage.setItem("girisYapildi", "true");
+      girisFormu.reset();
+
+      girisMesaji.className = "plan-onay";
+      girisMesaji.textContent = "Giriş başarılı!";
+   });
+}
+
+const kayitFormu = document.getElementById("kayitFormu");
+
+if (kayitFormu) {
+   kayitFormu.addEventListener("submit", function(event){
+      event.preventDefault();
+
+      const kayitMesaji = document.getElementById("kayitMesaji");
+      const eposta = document.getElementById("eposta").value.trim();
+      const sifre = document.getElementById("sifre").value;
+      const sifreTekrar = document.getElementById("sifreTekrar").value;
+
+      kayitMesaji.className = "plan-uyari";
+
+      if (eposta === "" || sifre === "" || sifreTekrar === "") {
+         kayitMesaji.textContent = "Lütfen tüm alanları doldurun.";
+         return;
+      }
+
+      if (!epostaGecerliMi(eposta)) {
+         kayitMesaji.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+         return;
+      }
+
+      if (sifre.length < 8) {
+         kayitMesaji.textContent = "Şifreniz en az 8 karakter olmalıdır.";
+         return;
+      }
+
+      if (sifre !== sifreTekrar) {
+         kayitMesaji.textContent = "Şifreler birbiriyle eşleşmiyor.";
+         return;
+      }
+
+      if (eposta === localStorage.getItem("profilEposta") && localStorage.getItem("profilSifre") !== null) {
+         kayitMesaji.textContent = "Bu e-posta ile zaten bir hesap var.";
+         return;
+      }
+
+      localStorage.setItem("profilEposta", eposta);
+      localStorage.setItem("profilSifre", sifre);
+      localStorage.removeItem("girisYapildi");
+      kayitFormu.reset();
+
+      kayitMesaji.className = "plan-onay";
+      kayitMesaji.textContent = "Kayıt başarılı!";
+   });
+}
+/*giris.html ve kayit.html bitiş */
 
 /*sizlerdenGelenler.html başlangıç */
 const planForm = document.getElementById("saatlikPlanFormu");
@@ -886,6 +1123,10 @@ if (planForm) {
 
       if (duzenlenecekRota !== null){
          document.getElementById("planGonderButon").textContent = "Değişiklikleri Kaydet";
+         document.getElementById("duzenlemeIptalAlani").hidden = false;
+         document.getElementById("duzenlemeIptalButon").addEventListener("click", function(){
+            window.location.href = "profil.html#paylasilan-rotalar";
+         });
          document.getElementById("planBasligi").value = duzenlenecekRota.planBaslik;
          document.getElementById("sehir").value = duzenlenecekRota.sehir;
          document.getElementById("aciklama").value = duzenlenecekRota.aciklama;
@@ -906,6 +1147,11 @@ if (planForm) {
 
    rotaFormunuHazirla();
 
+   function durakGununuBul(etkinlik) {
+      if (!etkinlik.includes(". Gün - ")) return "";
+
+      return etkinlik.split(". Gün - ")[0];
+   }
 
    function durakEkle(){
       durakSayisi++;
@@ -923,7 +1169,7 @@ if (planForm) {
          <label for="etkinlikKategori${durakSayisi}">Etkinliğin kategorisi</label><br>  
          <select id="etkinlikKategori${durakSayisi}">
             <option value="dogalGuzellikler">Doğal Güzellikler</option>
-            <option value="tarihiYerler">Tarihi Yerler</option>
+            <option value="tarihiYerler">Tarihi ve Kültürel Yerler</option>
             <option value="yemek">Yeme-İçme</option>
             <option value="eglence">Eğlence ve Etkinlikler</option>
             <option value="muzeSanat">Müze ve Sanat</option>
@@ -974,6 +1220,13 @@ if (planForm) {
 
          if (saat === "" || etkinlik === "") {
             hataMesaji.textContent = `${i}. durağın zorunlu alan(lar)ını doldurun.`;
+            return;
+         }
+
+         const oncekiDurak = durakBilgileri[durakBilgileri.length - 1];
+
+         if (oncekiDurak && durakGununuBul(oncekiDurak.etkinlik) === durakGununuBul(etkinlik) && saat <= oncekiDurak.saat) {
+            hataMesaji.textContent = `${i}. durağın saati, ${i - 1}. durağın saatinden sonra olmalıdır.`;
             return;
          }
 

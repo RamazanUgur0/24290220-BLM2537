@@ -59,9 +59,10 @@
                 <p id="profil-isim-soyisim">İsim SOYİSİM: <span id="profilIsim">Ramazan Uğur AKGÜN</span></p>
                 <p id="profil-kullanici-adi">Kullanıcı Adı: @<span id="profilKullaniciAdi">rugurakgun</span></p>
                 <p id="profil-dogum-tarihi">Doğum tarihi: <span id="profilDogumTarihi">01/11/2005</span></p>
+                <p id="profil-eposta">E-posta: <span id="girisYapanEposta">Giriş yapılmadı</span></p>
                 <p class="hizli-menu">
                     <a href="#profil-istatistik">İstatistiklerim</a> &middot;
-                    <a href="#onemli-sehirler">Önemli Şehirleri</a> &middot;
+                    <a href="#onemli-sehirler">Önemli Şehirler</a> &middot;
                     <a href="#kayitli-rotalar">Kaydettiğim Rotalar</a> &middot;
                     <a href="#paylasilan-rotalar">Paylaştığım Rotalar</a> &middot;
                     <a href="#profilSekmesi">Hesap Bilgileri</a>
@@ -110,15 +111,15 @@
                 <ul class="bolme-ust">
                     <li class="bolme-kartlari">
                         <strong>En çok vakit geçirilen şehir(ler)</strong>
-                        <h3 id="bulunulanSehirler">Manisa/Ankara</h3>
+                        <h3 id="bulunulanSehirler">Henüz yok</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>Favori Şehir</strong>
-                        <h3 id="favSehir">Ankara</h3>
+                        <h3 id="favSehir">Henüz yok</h3>
                     </li>
                     <li class="bolme-kartlari">
                         <strong>En çok gitmek istediğin şehir</strong>
-                        <h3 id="gitmekIstenenSehir">İstanbul</h3>
+                        <h3 id="gitmekIstenenSehir">Henüz yok</h3>
                     </li>
                 </ul>
             </section>
@@ -148,10 +149,10 @@
                 <a href="sizlerdenGelenler.html">Yeni rota paylaşın</a>
             </section>
 
-            <form id="profilSekmesi">
+            <form id="profilSekmesi" novalidate>
                 <h2>Hesap Bilgileri</h2>
                 <p>
-                    E-posta Adresiniz: rugurakgun@gmail.com
+                    E-posta Adresiniz: <span id="profilEposta">rugurakgun@gmail.com</span>
                 </p>
                 <details class="butonlastir">
                     <summary id="eposta-degistir-butonu">E-posta Adresini Değiştir</summary>
@@ -163,7 +164,8 @@
                         <label for="yeni-email">Yeni E-posta Adresi:</label>
                         <input type="email" id="yeni-email" placeholder="ornek@gmail.com" autocomplete="email">
 
-                        <button type="button" class="dikkat">E-posta Adresini Güncelle</button>
+                        <button type="button" class="dikkat" id="epostaGuncelleButon">E-posta Adresini Güncelle</button>
+                        <p id="epostaMesaji"></p>
                     </div>
                 </details>
                 <br><br>
@@ -184,11 +186,12 @@
                             <input type="password" id="yeniSifreTekrar" name="yeniSifreTekrar" minlength="8" autocomplete="new-password" required>
                         </p>
                         <button type="submit" class="dikkat">Şifreyi Güncelle</button>
+                        <p id="sifreMesaji"></p>
                     </div>
                 </details>
             </form>
 
-            <button type="button" class="ortala dikkat">Çıkış Yap</button>
+            <button type="button" class="ortala dikkat" id="cikisYapButon">Çıkış Yap</button>
         </main>
 
         <footer>
